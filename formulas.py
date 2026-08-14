@@ -158,7 +158,8 @@ class FormulaEngine:
         else:
             score, target = 1, "> 10"
 
-        return self._result("Price-to-Sales", str(score), round(ps_val, 2), target, "P/S ratio (1-5 scale)")
+        status = "PASS" if score >= 3 else "FAIL"
+        return self._result("Price-to-Sales", status, f"{round(ps_val, 2)} (score {score})", target, "P/S ratio (1-5 scale)")
 
     def qoq_revenue_growth_score(self):
         """Score QoQ revenue growth trend: 1-5.
@@ -198,4 +199,5 @@ class FormulaEngine:
         else:
             score = 1
 
-        return self._result("QoQ Revenue Growth", str(score), f"{avg_change:.1f}%", f"{positive_count}/2 positive", "QoQ growth trend (1-5 scale)")
+        status = "PASS" if score >= 3 else "FAIL"
+        return self._result("QoQ Revenue Growth", status, f"{avg_change:.1f}% (score {score})", f"{positive_count}/2 positive", "QoQ growth trend (1-5 scale)")

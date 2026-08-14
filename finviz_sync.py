@@ -65,7 +65,8 @@ def _sync_one(cache, screener_name, url, force_refresh, clean=True):
 
     tickers = []
     for row in stock_list.data:
-        t = row.get("Ticker") if isinstance(row, dict) else None
+        # FinViz returns single-letter aliases in "Ticker"; use "Company" for actual tickers
+        t = row.get("Company") if isinstance(row, dict) else None
         if t and str(t).strip():
             tickers.append(str(t).strip())
 

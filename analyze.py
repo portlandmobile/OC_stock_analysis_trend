@@ -164,7 +164,32 @@ def main():
     if not args.ticker:
         parser.error("Either --ticker or --finviz-screener is required.")
     client = SECClient()
-    run_analysis(client, args.ticker, args)
+
+    # Supplement with Yahoo Finance data for P/S and quarterly revenue
+    ps_val = None
+    q_rev = None
+    try:
+        import yfinance as yf
+        ticker_obj = yf.Ticker(args.ticker)
+        info = ticker_obj.info
+
+        # P/S ratio
+        ps = info.get('priceToSalesTrailing12Months')
+        if ps and isinstance(ps, (int, float)) and ps > 0:
+            ps_val = float(ps)
+
+        # Quarterly revenue from quarterly income statement (last 3 quarters)
+        try:
+            qi = ticker_obj.quarterly_income_stmt
+            if qi is not None and 'Total Revenue' in qi.index and len(qi.columns) >= 3:
+                rev_row = qi.loc['Total Revenue']
+                q_rev = [float(rev_row.iloc[i]) for i in range(min(3, len(rev_row)))]
+        except Exception:
+            pass
+    except Exception:
+        pass
+
+    run_analysis(client, args.ticker, args, ps=ps_val, q_rev=q_rev)
     return 0
 
 
