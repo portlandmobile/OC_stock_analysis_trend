@@ -1,11 +1,14 @@
 ---
 name: stock-analysis
 description: >
-  Wall Street-grade stock screener. Three commands: 1) "oversold" scans
-  all 503 S&P 500 stocks for technically oversold signals using Williams %R in
-  15-30 seconds. 2) "screen" combines technical oversold signals with Warren
-  Buffett's 10 fundamental quality formulas to find the best opportunities.
-  3) "analyze" runs a deep Buffett analysis on a single stock or stocks resulted from a predefined screenerUses 100% free public APIs — no subscriptions or API keys required. 
+  Wall Street-grade stock screener. 1) "oversold" scans 503 S&P 500 stocks for
+  Williams %R oversold signals. 2) "screen" combines technical oversold with
+  Buffett's 10 fundamental quality formulas. 3) "analyze" runs a deep Buffett
+  analysis on a single stock or on stocks from a FinViz screener
+  (channel_up, 50day, wedge_up, dividend and new low, etc). 4) "update FinViz
+  data" syncs FinViz screener data into local DB. Use this skill for ALL FinViz
+  screener analysis requests. 100% free public APIs — no subscriptions or API
+  keys required. 
 user-invocable: true
 requires:
   bins:
