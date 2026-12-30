@@ -1,0 +1,57 @@
+{
+  "version": "v9",
+  "spec": "fhm_model_spec_v9_2026-12-29.md",
+  "changelog": [
+    {"version": "v9", "date": "2026-12-29", "note": "Initial frozen priors from spec v9. No tuning. beta0 is an arbitrary centring constant, NOT a base rate."}
+  ],
+  "scoring": {
+    "beta0": -0.2,
+    "slope_coef_per_pct": 0.08,
+    "slope_clamp": [-8.0, 8.0],
+    "range_buckets": [
+      {"min_exclusive": null, "max_exclusive": 3.0, "value": 0.3},
+      {"min_inclusive": 3.0, "max_inclusive": 6.0, "value": 0.0},
+      {"min_exclusive": 6.0, "max_exclusive": null, "value": -0.4}
+    ],
+    "gap_buckets": [
+      {"min_inclusive": 2.0, "max_exclusive": 5.0, "value": 0.2},
+      {"min_inclusive": 5.0, "max_exclusive": 15.0, "value": 0.5},
+      {"min_inclusive": 15.0, "max_exclusive": 30.0, "value": -0.3}
+    ],
+    "regime_terms": {"GREEN": 0.0, "YELLOW": -0.3, "RED": -0.6, "MISSING": 0.0},
+    "validity_penalty": -0.5,
+    "min_pre_mkt_bars": 6,
+    "expected_pre_mkt_bars": 8,
+    "thresholds": {"tradeable": 0.55, "exceptional": 0.65}
+  },
+  "trading": {
+    "tp_pct": 3.0,
+    "stop_pct": -2.5,
+    "gate_pct": -1.0,
+    "entry_slippage": 0.003,
+    "exit_slippage": 0.003,
+    "score_time": "09:10",
+    "fill_bar": "09:10",
+    "first_regular_bar": "09:30",
+    "hard_exit_bar": "10:05",
+    "halt_exit_search_until": "10:30"
+  },
+  "gates": {
+    "gap_min": 2.0,
+    "gap_max_exclusive": 30.0,
+    "min_price_d_minus_1": 1.0,
+    "min_adv_dollars": 1000000.0,
+    "adv_lookback_days": 20,
+    "adv_min_prior_days": 5
+  },
+  "baselines": {
+    "a_gap": [5.0, 15.0],
+    "b_slope_gt": 0.0,
+    "min_high_score_episodes": 10
+  },
+  "regime": {
+    "min_input_groups": 3,
+    "min_sector_etfs_for_breadth": 8,
+    "sector_etfs": ["XLK", "XLY", "XLP", "XLV", "XLE", "XLF", "XLB", "XLI", "XLRE", "XLU", "XLC"]
+  }
+}
